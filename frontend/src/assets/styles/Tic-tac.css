@@ -1,0 +1,349 @@
+.game {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 20px;
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 
+        12px 12px 32px rgba(174, 187, 209, 0.6),
+        -12px -12px 32px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    min-width: 400px;
+    max-width: 600px;
+}
+
+.status {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+    padding: 10px 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    box-shadow: 
+        inset 4px 4px 8px rgba(0, 0, 0, 0.05),
+        inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Стили для отображения текущего игрока */
+.status.x-turn::before {
+    content: "Ход: ";
+    color: #667eea;
+}
+
+.status.o-turn::before {
+    content: "Ход: ";
+    color: #764ba2;
+}
+
+.status.winner-x {
+    color: #667eea;
+    -webkit-text-fill-color: #667eea;
+}
+
+.status.winner-o {
+    color: #764ba2;
+    -webkit-text-fill-color: #764ba2;
+}
+
+.status.draw {
+    color: #718096;
+    -webkit-text-fill-color: #718096;
+}
+
+.reset-button {
+    padding: 16px 32px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        6px 6px 12px rgba(102, 126, 234, 0.3),
+        -6px -6px 12px rgba(255, 255, 255, 0.8),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.reset-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        10px 10px 20px rgba(102, 126, 234, 0.4),
+        -10px -10px 20px rgba(255, 255, 255, 0.9),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+.reset-button:active {
+    transform: translateY(0);
+    box-shadow: 
+        4px 4px 8px rgba(102, 126, 234, 0.3),
+        -4px -4px 8px rgba(255, 255, 255, 0.8),
+        inset 4px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.reset-button::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%
+    );
+    transform: rotate(30deg);
+    transition: all 0.3s ease;
+}
+
+.reset-button:hover::after {
+    transform: rotate(30deg) translateX(50%);
+}
+
+.game-board {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 
+        20px 20px 60px rgba(174, 187, 209, 0.6),
+        -20px -20px 60px rgba(255, 255, 255, 0.8),
+        inset 8px 8px 16px rgba(0, 0, 0, 0.05),
+        inset -8px -8px 16px rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.board-row {
+    display: flex;
+}
+
+.square {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    float: left;
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    height: 120px;
+    width: 120px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        inset 4px 4px 8px rgba(0, 0, 0, 0.05),
+        inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+}
+
+.square:not(.x):not(.o):hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.02);
+    box-shadow: 
+        6px 6px 12px rgba(0, 0, 0, 0.08),
+        -6px -6px 12px rgba(255, 255, 255, 0.9);
+}
+
+.square:focus {
+    outline: none;
+    background: rgba(102, 126, 234, 0.1);
+    box-shadow: 
+        inset 4px 4px 8px rgba(0, 0, 0, 0.05),
+        inset -4px -4px 8px rgba(255, 255, 255, 0.9),
+        0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* Стили для крестика (X) */
+.square.x {
+    color: #667eea;
+    position: relative;
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.square.x::before,
+.square.x::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 80px;
+    background: #667eea;
+    border-radius: 6px;
+}
+
+.square.x::before {
+    transform: rotate(45deg);
+    box-shadow: 2px 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.square.x::after {
+    transform: rotate(-45deg);
+    box-shadow: -2px 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+/* Стили для нолика (O) */
+.square.o {
+    color: #764ba2;
+    position: relative;
+    background: rgba(118, 75, 162, 0.1);
+}
+
+.square.o::before {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 12px solid #764ba2;
+    border-radius: 50%;
+    box-shadow: 
+        2px 2px 8px rgba(118, 75, 162, 0.4),
+        -2px -2px 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Анимация при победе */
+.square.winner {
+    animation: winPulse 0.6s ease-in-out 3;
+}
+
+@keyframes winPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            inset 4px 4px 8px rgba(0, 0, 0, 0.05),
+            inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 
+            0 0 20px rgba(102, 126, 234, 0.4),
+            inset 4px 4px 8px rgba(0, 0, 0, 0.05);
+    }
+}
+
+/* Границы для клеток */
+.board-row:first-child .square {
+    border-top: 2px solid rgba(203, 213, 224, 0.5);
+}
+
+.board-row:last-child .square {
+    border-bottom: 2px solid rgba(203, 213, 224, 0.5);
+}
+
+.square:first-child {
+    border-left: 2px solid rgba(203, 213, 224, 0.5);
+}
+
+.square:last-child {
+    border-right: 2px solid rgba(203, 213, 224, 0.5);
+}
+
+/* Адаптивный дизайн */
+@media (max-width: 768px) {
+    .square {
+        height: 100px;
+        width: 100px;
+        font-size: 4rem;
+    }
+    
+    .square.x::before,
+    .square.x::after {
+        height: 65px;
+        width: 10px;
+    }
+    
+    .square.o::before {
+        width: 50px;
+        height: 50px;
+        border-width: 10px;
+    }
+    
+    .status {
+        font-size: 1.8rem;
+    }
+    
+    .reset-button {
+        font-size: 1.2rem;
+        padding: 14px 28px;
+    }
+    
+    .game-info {
+        min-width: 300px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .square {
+        height: 80px;
+        width: 80px;
+        font-size: 3rem;
+    }
+    
+    .square.x::before,
+    .square.x::after {
+        height: 50px;
+        width: 8px;
+    }
+    
+    .square.o::before {
+        width: 40px;
+        height: 40px;
+        border-width: 8px;
+    }
+    
+    .status {
+        font-size: 1.5rem;
+    }
+    
+    .reset-button {
+        font-size: 1.1rem;
+        padding: 12px 24px;
+    }
+    
+    .game-info {
+        min-width: 250px;
+        padding: 15px;
+    }
+    
+    .game {
+        gap: 20px;
+    }
+}
